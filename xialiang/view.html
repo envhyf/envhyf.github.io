@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="icon" href="mark.svg"><meta name="description" content="在四川巴中南江县下两镇，沿青石板路走过木楼、竹廊与河埠。自由行走，或切到 8K 环视细看。三维场景重建。"><meta property="og:title" content="下两河口 · 山城漫步"><meta property="og:description" content="在四川巴中南江县下两镇，沿青石板路走过木楼、竹廊与河埠。自由行走，或切到 8K 环视细看。三维场景重建。"><meta property="og:type" content="website"><meta property="og:url" content="https://paisheng.me/xialiang/view.html"><meta property="og:image" content="https://paisheng.me/xialiang/cover.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#12201e"><link rel="preload" href="cover.jpg" as="image"><title>下两河口 · 8K 漫游</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body,canvas{width:100%;height:100%;margin:0;overflow:hidden}
+body{background:#121b19;color:#fffdf5;user-select:none;font:14px/1.5 "Microsoft YaHei",sans-serif;--serif:"Songti SC","Noto Serif SC",SimSun,serif;--veil:rgba(18,27,26,.66);--edge:1px solid #fcfffa36;--inset:max(26px,env(safe-area-inset-left))}
+canvas{touch-action:none;position:fixed;inset:0;cursor:grab}canvas:active{cursor:grabbing}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter-spacing:.08em;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0}button:focus-visible{outline:2px solid #efd297;outline-offset:4px}
+[hidden]{display:none!important}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#hud{position:fixed;inset:0;pointer-events:none;transition:opacity .28s;background:linear-gradient(180deg,#07101182,transparent 19%,transparent 70%,#07101186)}
+#hud button,#pad,#menu{pointer-events:auto}body.hide #hud,body.hide #pad{opacity:0}body.hide #hud *{pointer-events:none}
+header,footer{position:absolute;left:var(--inset);right:max(26px,env(safe-area-inset-right));display:flex;align-items:center;justify-content:space-between}
+header{top:max(24px,env(safe-area-inset-top))}footer{bottom:max(24px,env(safe-area-inset-bottom));align-items:flex-end}
+#brand{display:flex;align-items:center;gap:13px;text-shadow:0 1px 7px #070d0f8a}
+#brand>i{display:grid;place-items:center;width:30px;height:40px;color:#fff0df;background:#9c3d30;font:14px/1.08 var(--serif);border:1px solid #efc6a891;box-shadow:inset 0 0 0 2px #9c3d30,inset 0 0 0 3px #efc6a858;border-radius:3px}
+h1{font:600 25px/1.15 var(--serif);letter-spacing:.15em;margin:0 0 5px}small{font:11px/1.3 "Microsoft YaHei",sans-serif;letter-spacing:.18em;opacity:.78}
+nav,.actions{display:flex;align-items:center;gap:8px}
+nav button,.actions button,#close{height:42px;min-width:42px;background:var(--veil);border:var(--edge);border-radius:40px;backdrop-filter:blur(15px);transition:background .2s}
+nav button:hover,#close:hover,.actions button:hover{background:#182520e6}
+#open,#mode{padding:0 18px}#mode{height:47px;font-weight:500;letter-spacing:.14em}
+body.pano #mode{background:#faf7ec;color:#24362f}body.pano #mode:hover{background:white}
+#status{display:flex;align-items:center;gap:12px;text-shadow:0 2px 6px #081410}
+#status b{font:21px var(--serif);letter-spacing:.13em}
+#status span{font-size:12px;letter-spacing:.11em;padding-left:13px;border-left:1px solid #ffffff7a}
+#guide{margin-top:9px;font-size:12px;letter-spacing:.065em;color:#f6f9f3d9;text-shadow:0 1px 5px #000}
+kbd{font:12px/1.5 'Segoe UI',sans-serif;border:1px solid #ffffff69;display:inline-block;padding:0 5px;border-radius:4px;color:white}
+#menu{position:fixed;top:85px;right:var(--inset);padding:18px;width:362px;max-height:calc(100% - 110px);overflow-y:auto;overscroll-behavior:contain;background:#14211fee;backdrop-filter:blur(23px);border:var(--edge);border-radius:20px;box-shadow:0 14px 72px #040c096b;touch-action:pan-y}
+#menu>div:first-child{display:flex;justify-content:space-between;align-items:center;margin:0 3px 14px}
+#menu strong{font:19px var(--serif);letter-spacing:.14em}#close{height:33px;min-width:33px}
+#gallery{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#gallery button{position:relative;height:clamp(55px,10.5vh,100px);justify-content:flex-start;align-items:flex-end;padding:10px 11px;border-radius:9px;overflow:hidden;border:1px solid #ffffff20;background:#253933;font-size:13px}
+#gallery i{position:absolute;inset:0;background-size:320% auto;transition:transform .35s}
+#gallery i:after{display:block;content:'';position:absolute;inset:0;background:linear-gradient(transparent,#030e0ce0)}
+#gallery button:hover i{transform:scale(1.07)}
+#gallery button.chosen{border-color:#ead9aa}
+#gallery span{position:relative}#gallery em{font:italic 13px Georgia;color:#efdaa7;margin-right:7px}
+#menu p{font-size:12px;color:#dfe7e0b8;margin:14px 3px 2px;line-height:1.9}
+#pad{display:none;position:fixed;bottom:82px;left:35px;border-radius:50%;border:1px solid #f8fffa80;background:#15222236;width:102px;height:102px;touch-action:none}
+#pad i{position:absolute;left:31px;top:31px;border-radius:100%;width:38px;height:38px;background:#ffffff9e;box-shadow:0 3px 14px #161a1840}
+#load,#veil{position:fixed;inset:0;display:grid;place-items:center;background:#12201e;z-index:4;transition:opacity .4s;pointer-events:none}
+#veil{opacity:0;transition:opacity .22s}
+#load div{text-align:center;letter-spacing:.18em;font:26px/2.2 var(--serif)}#load small{display:block;font-size:12px;color:#d1d8c9}
+#load div:after{display:block;content:'';height:1px;background:#e6e1ce;margin:22px auto;animation:load 1.5s infinite alternate}
+@keyframes load{from{width:12%;opacity:.35}to{width:90%;opacity:.95}}
+#show{position:fixed;right:18px;bottom:20px;opacity:0;padding:14px;display:none;border-radius:50%;background:#18281b58}
+@media(pointer:coarse){body.hide #show{display:flex;opacity:.45}}
+@media(pointer:coarse){body:not(.pano) #pad{display:block}#guide{display:none}}
+@media(max-width:650px),(max-height:480px){body{--inset:max(15px,env(safe-area-inset-left))}header,footer{right:max(15px,env(safe-area-inset-right))}header{top:max(16px,env(safe-area-inset-top))}footer{bottom:max(16px,env(safe-area-inset-bottom))}#brand>i{display:none}h1{font-size:21px}small{font-size:10px}nav{gap:5px}nav button{height:37px;min-width:37px}#open,#mode{padding:0 11px;font-size:13px}#mode{height:42px}#status b{font-size:17px}#status{display:block}#status span{display:block;padding:0;font-size:11px;margin-top:4px;border:0}#menu{width:min(360px,calc(100% - 30px));top:69px;max-height:calc(100% - 84px)}#guide{display:none}#pad{width:88px;height:88px;left:25px;bottom:79px}#pad i{left:24px;top:24px}}
+@media(max-width:380px){#full{display:none}#open{font-size:0;gap:0}}
+#hud{background:linear-gradient(180deg,#03080777,transparent 17%,transparent 79%,#03080780)}
+#hud button:hover,#hud button:active{border-color:#fbf8e7aa}
+#menu{width:388px;padding:16px 17px;top:max(82px,calc(env(safe-area-inset-top) + 57px));max-height:calc(100dvh - 100px);z-index:5;scrollbar-width:thin}
+#menu strong{font-weight:500}
+#menu>div:first-child{margin-bottom:5px}
+#menu p{margin-top:6px}#menu p:first-of-type{margin-bottom:12px}
+#gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+#gallery button{height:88px}
+#gallery button span{filter:drop-shadow(0 1px 4px #000)}
+#gallery em{font-family:Georgia,serif}
+#gallery i{background-repeat:repeat-x;background-size:385% auto}
+#mode{background:#f5f3e8ee;color:#172521;font-weight:600;padding:0 18px;min-width:125px}
+#mode:hover{background:white}
+#back{height:46px;width:46px}
+#back:disabled{display:none}
+#kind{font-family:"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+#guide{letter-spacing:.05em;font-size:12px}
+#orient{display:none;pointer-events:none;position:absolute;bottom:159px;left:50%;transform:translateX(-50%);border:var(--edge);box-shadow:0 4px 26px #0003;white-space:nowrap;align-items:center;gap:11px;background:#11241ed9;backdrop-filter:blur(16px);border-radius:30px;padding:9px 12px 9px 18px;font-size:13px}
+#orient button{width:28px;height:28px;margin-left:4px}
+#orient svg{width:18px;height:18px}
+#direction{position:absolute;inset:0}
+.pointer{position:absolute;left:0;top:0;flex-direction:column;gap:4px;font-size:12px;font-weight:500;opacity:.85;text-shadow:0 1px 4px #0008;filter:drop-shadow(0 1px 8px #0005)}
+.pointer svg{height:29px;width:43px;stroke-width:2.2;stroke:#fff;transition:transform .21s}
+.pointer span{padding:3px 9px;white-space:nowrap;letter-spacing:.06em;background:#1526238a;border-radius:19px;backdrop-filter:blur(5px);border:1px solid #fcf9ef48}
+.pointer:hover{opacity:1}.pointer:hover svg{transform:translateY(-4px)}
+#veil{z-index:3;transition:opacity .35s}
+#dpad{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:max(23px,calc(env(safe-area-inset-left) + 8px));display:none;grid-template-columns:repeat(3,var(--step));grid-template-rows:repeat(2,var(--step));gap:4px;--step:45px;touch-action:none;pointer-events:auto}
+#dpad button{background:#10221da6;border:1px solid #fff7;border-radius:50%;backdrop-filter:blur(12px);touch-action:none}
+#dpad button[data-key="KeyW"]{grid-column:2}
+#dpad button[data-key="KeyA"]{grid-column:1;grid-row:2}
+#dpad button[data-key="KeyS"]{grid-column:2;grid-row:2}
+#dpad button[data-key="KeyD"]{grid-column:3;grid-row:2}
+#dpad button[data-key="KeyA"] svg{transform:rotate(-90deg)}
+#dpad button[data-key="KeyD"] svg{transform:rotate(90deg)}
+#dpad button[data-key="KeyS"] svg{transform:rotate(180deg)}
+#dpad button:active,#dpad button.press{color:#14231e;background:#f5f1e1}
+#dpad svg{width:23px;height:23px;stroke-width:2}
+#feedback{position:fixed;pointer-events:none;left:50%;transform:translateX(-50%);top:max(60px,12%);font-size:13px;letter-spacing:.07em;background:#11241ec9;border-radius:24px;padding:7px 15px;transition:opacity .28s;opacity:0;white-space:nowrap}
+#meter{position:fixed;height:2px;bottom:0;left:0;width:0;background:#efe1b2;transition:width .23s,opacity .2s;z-index:6}
+#clean{height:42px;width:42px}
+#show{bottom:max(18px,env(safe-area-inset-bottom))}
+#hud button svg{flex:none}
+#tips{margin-top:9px}
+#reader{position:fixed;z-index:12;inset:0;background:#0c1310}
+#reader img{position:absolute;left:0;top:0;transform-origin:0 0;touch-action:none}
+#reader nav{position:fixed;right:20px;top:max(env(safe-area-inset-top),18px)}
+#reader label{position:fixed;bottom:max(15px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#06110dcc;padding:7px 16px;border-radius:27px;white-space:nowrap;font-size:12px;pointer-events:none}
+#detail{padding:0 15px;height:46px}
+#nextName{max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#stoplist{display:flex;flex-wrap:wrap;gap:7px 6px;margin:12px 1px}
+#stoplist button{font-size:12px;background:#ffffff12;border:1px solid #ffffff20;padding:6px 10px;border-radius:25px;letter-spacing:.03em}
+#stoplist button.chosen{background:#efe4c7;color:#152724}
+#stoplist button:hover{border-color:#f6ebcd}
+#free{color:#f3dfb8;font-size:13px;padding:8px 11px;margin-left:auto;margin-right:10px;border:1px solid #f3dfb844;border-radius:20px}#free:hover{background:#ffffff16}
+@media(pointer:coarse),(max-width:700px){
+ #dpad{display:grid}
+ #guide{display:none}
+ #hud footer{left:auto;right:max(18px,env(safe-area-inset-right));flex-direction:column;align-items:flex-end;gap:8px;bottom:max(21px,env(safe-area-inset-bottom))}
+ #status{display:flex;flex-direction:row;gap:9px}
+ #status span{font-size:11px;padding-left:7px;border-left:1px solid #ffffff64}
+ #status b{font-size:16px}
+ #mode{font-size:13px;min-width:87px;padding:0 13px;height:41px}
+ #detail{font-size:13px;padding:0 11px;height:41px}
+ #back{height:41px;min-width:41px;width:41px}
+ #menu{top:max(68px,calc(env(safe-area-inset-top) + 49px));max-height:calc(100dvh - 90px);right:max(13px,env(safe-area-inset-right));width:min(391px,calc(100% - 26px))}
+ #gallery button{height:70px}
+ #clean{min-width:37px;height:37px;width:37px}
+ #hud header nav button{height:38px;min-width:38px;font-size:13px}
+ .pointer span{font-size:11px}
+}
+@media(orientation:portrait) and (pointer:coarse){#orient{display:flex}#feedback{top:20%}#full{display:none}}
+@media(max-width:475px){#back{display:none!important}#dpad{--step:38px;left:14px}#detail{padding:0;min-width:37px;width:40px;font-size:0;gap:0}#mode{letter-spacing:.05em}header{left:16px}#open{gap:3px;padding:0 10px}h1{font-size:20px}#hud footer{right:14px}#brand small{letter-spacing:.09em}}
+@media(max-height:480px){#dpad{--step:39px;bottom:max(13px,env(safe-area-inset-bottom))}#hud footer{bottom:max(13px,env(safe-area-inset-bottom))}#hud header{top:max(11px,env(safe-area-inset-top))}#hud header #brand h1{margin:0}#feedback{top:9px}#menu{max-height:calc(100dvh - 77px);top:58px}#gallery button{height:60px}}
+@media(max-width:340px){#brand small{display:none}#clean{display:none}#dpad{left:8px;--step:35px}#mode{padding:0 7px}#hud footer{right:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#gallery i{background-size:cover!important;background-position:center!important}
+#menu #sharePlace{border-radius:10px;border:var(--edge);background:#f4ecd712;color:#fbf3df;padding:10px 16px;font-size:14px;width:100%;margin:8px 0 12px;gap:9px;display:flex;align-items:center;justify-content:center}
+#sharePlace:hover{background:#f7f4d92b}
+#sharePlace svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.65}
+#load{background:linear-gradient(0deg,#071517ad,#07151775),url('cover.jpg') center/cover,#142420;z-index:12;pointer-events:auto}
+#load>div{text-shadow:0 1px 12px #000;padding:0 12px}
+#load .load-options{position:absolute;bottom:max(35px,env(safe-area-inset-bottom));display:flex;gap:22px;max-width:96%;justify-content:center;align-items:center;flex-wrap:wrap}
+#load .load-options a{color:#fffdf4;font:14px/1.8 var(--serif);letter-spacing:.1em;text-underline-offset:6px;text-decoration-color:#fff7de99;text-shadow:0 1px 5px #000}
+#load.ready{pointer-events:none}
+#load.fail{opacity:1!important;pointer-events:auto}
+#load.fail div:after{animation:none}
+#load:not(.fail) #refresh{display:none}
+#meter{z-index:15}
+@media(max-width:450px){#menu{max-width:calc(100vw - 28px)}#hud nav{gap:4px}#hud #brand{gap:6px}#hud #brand small{font-size:10px;letter-spacing:.03em}#hud #brand h1{letter-spacing:.08em;font-size:19px}#hud nav button{min-width:34px;width:34px;height:35px;padding:0}#hud nav #open{width:auto;padding:0 9px;gap:4px}}
+@media(max-width:382px){#hud #brand i{display:none}#hud #clean{display:none}#hud nav #open svg{display:none}}
+</style></head>
+<body>
+<div id="load"><div>下两河口<small id="progress">正在走进老街</small></div><section class="load-options"><a href="./">自由行走</a><a href="album.html">直接看图</a><a id="refresh" href="">重试</a></section></div>
+<div id="veil"></div>
+<div id="hud">
+<header><div id="brand"><i>南<br>江</i><div><h1>下两河口</h1><small>巴中 · 南江 · 下两镇</small></div></div>
+<nav>
+<button id="clean" title="隐藏界面 · H" aria-label="隐藏界面"><svg viewBox="0 0 24 24"><path d="M2 12Q12-2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button><button id="walkNow" hidden aria-label="自由行走" title="自由行走"><svg viewBox="0 0 24 24"><circle cx="14" cy="4" r="1.9"/><path d="M5 13l2-4 5-2 3 5 4 1M12 7l-2 7 4 3v5M10 14l-2 5-4 2"/></svg></button>
+<button id="audio" aria-label="开启声音" title="开启声音"></button>
+<button id="full" aria-label="全屏" title="全屏 · F"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+<button id="open" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15"/></svg>选景</button>
+</nav></header>
+<div id="direction"></div>
+<footer><div><div id="status"><b id="place"></b><span id="kind"></span></div>
+<div id="guide"><kbd>W S</kbd> 前进后退　<kbd>A D</kbd> 转身　拖动环视　滚轮缩放　<kbd>H</kbd> 隐藏界面</div></div>
+<div class="actions"><button id="back" title="原路返回" aria-label="原路返回"><svg viewBox="0 0 24 24"><path d="M9 14l-5-5 5-5M4 9h10a6 6 0 0 1 0 12h-2"/></svg></button>
+<button id="detail" hidden title="查看超清细节" aria-label="查看超清细节"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M10 7v6m-3-3h6"/></svg>细看</button>
+<button id="mode"><span id="nextName">往前走</span><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div></footer>
+<div id="dpad" aria-label="控制行走"></div>
+<div id="orient"><svg viewBox="0 0 24 24"><path d="M5 5a9 9 0 0 1 15 4m0-4v4h-4M19 19a9 9 0 0 1-15-4m0 4v-4h4"/><rect x="6" y="9" width="12" height="6" rx="1.5"/></svg>建议横置手机，右手滑动看景<button id="dismiss" aria-label="关闭提示">✕</button></div>
+</div>
+<button id="show" aria-label="显示界面"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M2 12Q12-2 22 12Q12 26 2 12Z"/></svg></button>
+<aside id="menu" hidden>
+<div><strong>沿街寻景</strong><button id="free" hidden>自由行走 · 实时 3D　↗</button><button id="close" aria-label="收起"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p id="intro"></p><button id="sharePlace"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 11H3v10h18V11h-2"/></svg><span>分享此处</span></button><div id="gallery"></div>
+<div id="stoplist"></div><p id="tips"></p>
+
+</aside>
+<div id="reader" hidden><img draggable="false" alt="高清细节"><nav><button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">＋</button><button id="return">✕</button></nav><label>移动查看 · 双指或滚轮缩放</label></div>
+<div id="feedback" role="status"></div><div id="meter"></div>
+<script>window.showFailure=function(){
+ const e=document.getElementById('load')
+ if(!e||e.classList.contains('ready'))return
+ e.classList.add('fail')
+ document.querySelector('#progress').textContent='漫游未能载入，可以重试或直接看渲染图'
+}
+window.addEventListener('error',event=>{if(event.message||event.target?.tagName==='SCRIPT')window.showFailure()},true)
+window.addEventListener('unhandledrejection',window.showFailure)
+window.setTimeout(()=>{const t=document.querySelector('#load:not(.fail) #refresh');if(t)t.style.display='block'},30000)
+</script><script type="module" src="view.js"></script></body></html>
